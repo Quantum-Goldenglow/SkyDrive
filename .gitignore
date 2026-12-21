@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+skydive-plugin/native/
+skydive-plugin/data/
+dist/
+*.user

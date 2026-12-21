@@ -1,0 +1,3 @@
+- insert:
+    - id: skydive
+      name: '@local/dsh-skydive'
