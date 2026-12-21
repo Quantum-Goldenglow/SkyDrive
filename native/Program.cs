@@ -622,11 +622,11 @@ internal sealed class BarWindow : Window
         }
         if (!target.Safe)
         {
-            RejectPoint("无法安全识别，请指向另一个按钮");
+            RejectPoint("输入框或不支持的控件，请改指按钮");
             return;
         }
         var name = CleanLine(target.Name);
-        if (name.Length == 0) name = "目标控件";
+        if (name.Length == 0) name = target.Role == "Area" ? "DSH 区域（未读取文字）" : "目标控件";
         if (name.Length > 40) name = name[..40];
         _lastSafeX = target.X;
         _lastSafeY = target.Y;

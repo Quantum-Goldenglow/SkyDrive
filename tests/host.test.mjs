@@ -96,7 +96,7 @@ function makeHarness(initialAgents = []) {
       get(id) { return agents.get(id) },
     },
   }
-  apply(ctx)
+  apply(ctx, {createChannel: () => ({ matches: () => true })})
   for (const { agent } of initialAgents) agent.publish = bus.emit.bind(bus)
 
   async function call(endpoint, method = 'GET', body = undefined, sessionId = 'session-1') {

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-skydive",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "SkyDrive voice and pointer assistant for DeepSeek Harness on Windows",
@@ -17,6 +17,7 @@
   "files": [
     "index.js",
     "client.js",
+    "channel.js",
     "native-bridge.js",
     "pointer-context.js",
     "native/*",

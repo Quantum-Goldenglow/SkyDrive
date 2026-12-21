@@ -8,6 +8,8 @@
  * system; this plugin never synthesizes desktop input itself.
  */
 import fs from 'node:fs'
+import os from 'node:os'
+import { createChannel } from './channel.js'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -168,6 +170,12 @@ export const inject = ['webServer', 'agents', 'systemPrompt', 'sessionController
 
 export function apply(ctx, options = {}) {
   let settings = loadSettings()
+  const directory = path.join(process.env.DSH_HOME || path.join(os.homedir(), '.dsh'), 'storages', 'skydrive')
+  const channel = typeof options.createChannel === 'function' ? options.createChannel() : createChannel({
+    controller: ctx.sessionController,
+    directory,
+    isArchived: id => ctx.get('workspaceRegistry')?.archivedSessionIds?.includes(id) ?? false
+  })
   /** @type {Map<string, any>} */
   const runs = new Map()
   /** @type {Map<string, any>} */
@@ -393,7 +401,7 @@ export function apply(ctx, options = {}) {
     if (!agent) {
       return {
         status: 409,
-        body: failure('session-not-live', '当前会话不在运行中，无法开关桌面浮条。'),
+        body: failure('session-not-live', '专属会话不在运行中，无法开关桌面浮条。'),
       }
     }
     const currentOwner = activeDesktopSession
@@ -467,7 +475,7 @@ export function apply(ctx, options = {}) {
 
   function handleDesktopStatus(sessionId, rawText) {
     if (!desktopActiveFor(sessionId)) {
-      return { status: 409, body: failure('desktop-not-active', '当前会话的桌面浮条未开启。') }
+      return { status: 409, body: failure('desktop-not-active', '专属会话的桌面浮条未开启。') }
     }
     const text = clampText(typeof rawText === 'string' ? rawText : '', MAX_DESKTOP_STATUS_CHARS)
     try {
@@ -538,7 +546,7 @@ export function apply(ctx, options = {}) {
       computerUse: cuaProvider !== null,
       cuaProvider: cuaProvider === null ? null : String(cuaProvider),
       speechService,
-      pluginVersion: '1.1.0',
+      pluginVersion: '1.1.1',
     }
   }
 
@@ -611,7 +619,7 @@ export function apply(ctx, options = {}) {
     if (!agent) {
       return {
         status: 409,
-        body: failure('session-not-live', '当前会话不在运行中，无法从 SkyDrive 栏提交。请先刷新或重新打开这个会话。'),
+        body: failure('session-not-live', '专属会话不在运行中，无法从 SkyDrive 栏提交。请先刷新或重新打开这个会话。'),
       }
     }
     const state = ensureState(sessionId)
@@ -649,7 +657,7 @@ export function apply(ctx, options = {}) {
     if (agent.status === 'running') {
       return {
         status: 409,
-        body: failure('agent-busy', '当前会话正忙于其他任务。请等它完成，或先停止当前回复，再从 SkyDrive 栏启动。'),
+        body: failure('agent-busy', '专属会话正忙于其他任务。请等它完成，或先停止当前回复，再从 SkyDrive 栏启动。'),
       }
     }
 
@@ -681,7 +689,7 @@ export function apply(ctx, options = {}) {
     } catch (error) {
       state.active = false
       state.phase = 'error'
-      state.errorText = `没能把任务交给当前会话：${error instanceof Error ? error.message : String(error)}`
+      state.errorText = `没能把任务交给专属会话：${error instanceof Error ? error.message : String(error)}`
       state.updatedAt = Date.now()
       return { status: 500, body: { ...snapshotFor(sessionId), ok: false, error: { code: 'followup-failed', message: state.errorText } } }
     }
@@ -773,7 +781,7 @@ export function apply(ctx, options = {}) {
         if (serialized && serialized !== '{}') return serialized.slice(0, 500)
       } catch {}
     }
-    return '模型或工具调用失败，详情见下方会话。'
+    return '模型或工具调用失败，详情见「SkyDrive · 桌面助手」会话。'
   }
 
   /**
@@ -928,6 +936,10 @@ export function apply(ctx, options = {}) {
             jsonResponse(res, 400, failure('missing-session', '缺少 sessionId。'))
             return
           }
+          if (!channel.matches(sessionId)) {
+            jsonResponse(res, 409, failure('channel-mismatch','请重新打开 SkyDrive 专属会话。'))
+            return
+          }
           jsonResponse(res, 200, snapshotFor(sessionId))
           return
         }
@@ -940,6 +952,20 @@ export function apply(ctx, options = {}) {
           return
         }
         const body = await readJson(req)
+        if (endpoint === 'channel') {
+          try {
+            const sessionId = await channel.open()
+            if (!channel.matches(sessionId)) throw new Error('专属会话不可用')
+            jsonResponse(res, 200, {ok:true, sessionId})
+          } catch (e) {
+            jsonResponse(res, 409, failure('channel-unavailable',String(e.message || '无法打开专属会话').slice(0,160)))
+          }
+          return
+        }
+        if (['command','stop','desktop','desktop-status','attach'].includes(endpoint) && body.sessionId && !channel.matches(body.sessionId)) {
+          jsonResponse(res, 409, failure('channel-mismatch','已阻止跨会话操作，请重新打开 SkyDrive。'))
+          return
+        }
         // Only revive a persisted conversation for an explicit user action.
         // Polling /state must stay read-only, even after reopening Harness.
         if (endpoint === 'attach' || endpoint === 'command' || (endpoint === 'desktop' && body.enabled === true)) {
@@ -950,14 +976,14 @@ export function apply(ctx, options = {}) {
               const resolved = await controller.resolveAgent(id)
               if (resolved?.error) {
                 const reason = String(resolved.error.code || resolved.error.name || '无法加载已保存的会话').slice(0,100)
-                jsonResponse(res,409,failure('session-not-live','会话恢复失败（'+reason+'）。请在主对话发送一条消息后重试。'))
+                jsonResponse(res,409,failure('session-not-live','会话恢复失败（'+reason+'）。请重新打开 SkyDrive 后重试。'))
                 return
               }
             }
           }
           if (endpoint === 'attach') {
             if (id && ctx.agents.get(id)) jsonResponse(res, 200, snapshotFor(id))
-            else jsonResponse(res, 409, failure('session-not-live','会话尚未加载，请在主对话中先发送一条消息。'))
+            else jsonResponse(res, 409, failure('session-not-live','会话尚未加载，请重新打开 SkyDrive。'))
             return
           }
         }

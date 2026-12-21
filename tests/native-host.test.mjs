@@ -168,6 +168,7 @@ function makeHarness(initialAgents = [], options = {}) {
     },
   }
   apply(ctx, {
+    createChannel: () => options.channel ?? ({ matches: () => true }),
     createNativeBridge: native.factory,
     createPointerContext: pointers.factory,
   })
@@ -297,6 +298,26 @@ test('desktop can only be toggled by the API for a live session, rejects preempt
     try { dispose() } catch {}
   }
   assert.equal(h.native.state.stopCount, 3)
+})
+
+test('only the bound assistant can receive messages, steering, cancellation, state or desktop events',async()=>{
+  const foreign=makeAgent('unrelated-project')
+  const assistant=makeAgent('pinned')
+  const channel={open:async()=>'pinned',matches:id=>id==='pinned'}
+  const h=makeHarness([foreign,assistant],{channel})
+  assert.equal((await h.call('channel','POST',{})).body.sessionId,'pinned')
+  for(const path of ['attach','desktop','command','desktop-status','stop']){
+    const result=await h.call(path,'POST',{sessionId:foreign.agent.id,text:'test',enabled:true})
+    assert.equal(result.status,409)
+  }
+  assert.equal((await h.call('state','GET',undefined,foreign.agent.id)).status,409)
+  for(const text of ['first','second']){
+    const r=await h.call('command','POST',{sessionId:'pinned',text})
+    assert.equal(r.status,200)
+  }
+  assert.equal(assistant.calls.followup.length,1)
+  assert.equal(assistant.calls.steer.length,1)
+  assert.equal(foreign.calls.followup.length+foreign.calls.steer.length+foreign.calls.cancel.length,0)
 })
 
 test('reopen a saved chat without sending a model message or activating on polling', async () => {

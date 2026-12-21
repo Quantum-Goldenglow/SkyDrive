@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: 'SkyDrive',
-      subtitle: '桌面副驾',
+      subtitle: '专属对话 · 桌面助手',
       open: '打开 SkyDrive',
       openHint: '桌面副驾 · {hotkey}',
       close: '收起操作栏（任务继续）',
@@ -61,23 +61,23 @@ window.__ModuleLoader__.load({
       statusDone: '已完成',
       statusStopped: '已停止',
       statusError: '出错了',
-      statusQueuedDetail: '已交给当前会话，等待开始…',
+      statusQueuedDetail: '已交给专属会话，等待开始…',
       statusConnecting: '正在连接 SkyDrive 服务…',
-      placeholderWaiting: '等待你在下方会话中确认或回答…',
-      placeholderBusy: '当前会话正忙，等它结束后再发送…',
-      pendingApproval: '请在下方会话的审批卡片中由你本人确认或拒绝。',
-      pendingQuestion: '请在下方会话中回答模型的问题。',
-      pendingGeneric: '请在下方会话中处理需要你确认的内容。',
+      placeholderWaiting: '等待你在「SkyDrive · 桌面助手」会话中确认或回答…',
+      placeholderBusy: '专属会话正忙，等它结束后再发送…',
+      pendingApproval: '请在「SkyDrive · 桌面助手」会话的审批卡片中由你本人确认或拒绝。',
+      pendingQuestion: '请在「SkyDrive · 桌面助手」会话中回答模型的问题。',
+      pendingGeneric: '请在「SkyDrive · 桌面助手」会话中处理需要你确认的内容。',
       steerSent: '补充要求已送达，将在当前步骤结束时生效。',
-      needSession: '先在这个空白会话里发送一条消息，激活会话后再呼出 SkyDrive。',
-      openNeedsSession: '先发送一条消息激活会话，再打开 SkyDrive',
+      needSession: '正在加载专属会话，请稍后重试。',
+      openNeedsSession: '正在加载 SkyDrive',
       resetPosition: '重置位置',
       offline: '本地服务离线',
       errorEmpty: '先告诉 SkyDrive 要做什么。',
-      errorSessionNotLive: '当前会话未在运行。请重新打开这个会话，或稍后重试。',
+      errorSessionNotLive: '专属会话未在运行。请重新打开这个会话，或稍后重试。',
       errorStopping: '正在停止上一个任务，请稍候再试。',
-      errorAgentBusy: '当前会话正忙于其他任务。请等它完成，或先停止当前回复，再从 SkyDrive 启动。',
-      errorFollowupFailed: '没能把任务交给当前会话。',
+      errorAgentBusy: '专属会话正忙于其他任务。请等它完成，或先停止当前回复，再从 SkyDrive 启动。',
+      errorFollowupFailed: '没能把任务交给专属会话。',
       errorSteerFailed: '没能送达补充要求。',
       errorStopFailed: '停止任务时出错。',
       errorNetwork: '无法连接 SkyDrive 的本地服务。请确认插件仍已启用，然后重试。',
@@ -94,7 +94,7 @@ window.__ModuleLoader__.load({
 
     const EN = {
       title: 'SkyDrive',
-      subtitle: 'Desktop copilot',
+      subtitle: 'Dedicated assistant chat',
       open: 'Open SkyDrive',
       openHint: 'Desktop copilot · {hotkey}',
       close: 'Hide bar (task continues)',
@@ -143,23 +143,23 @@ window.__ModuleLoader__.load({
       statusDone: 'Done',
       statusStopped: 'Stopped',
       statusError: 'Error',
-      statusQueuedDetail: 'Handed to this Session — waiting to begin…',
+      statusQueuedDetail: 'Handed to the SkyDrive chat — waiting to begin…',
       statusConnecting: 'Connecting to SkyDrive…',
       placeholderWaiting: 'Waiting for you to confirm or answer below…',
-      placeholderBusy: 'This Session is busy — wait for it to finish, then send…',
-      pendingApproval: 'Confirm or reject in the approval card below — the choice is yours.',
-      pendingQuestion: 'Answer the model in the Session below to continue.',
-      pendingGeneric: 'Something needs your confirmation in the Session below.',
+      placeholderBusy: 'The SkyDrive chat is busy — wait for it to finish, then send…',
+      pendingApproval: 'Confirm or reject in the SkyDrive chat — the choice is yours.',
+      pendingQuestion: 'Answer the model in the SkyDrive chat to continue.',
+      pendingGeneric: 'Something needs your confirmation in the SkyDrive chat.',
       steerSent: 'Steering sent — it takes effect at the next step boundary.',
       needSession: 'Send a message in this blank Session first to activate it, then open SkyDrive.',
-      openNeedsSession: 'Send a message first to activate this Session, then open SkyDrive',
+      openNeedsSession: 'Send a message first to activate the SkyDrive chat, then open SkyDrive',
       resetPosition: 'Reset position',
       offline: 'Local service offline',
       errorEmpty: 'Tell SkyDrive what to do first.',
-      errorSessionNotLive: 'This Session is not live. Reopen it and try again.',
+      errorSessionNotLive: 'The SkyDrive chat is not live. Reopen it and try again.',
       errorStopping: 'The previous task is still stopping. Try again in a moment.',
-      errorAgentBusy: 'This Session is busy with another task. Wait for it, or stop the current response first.',
-      errorFollowupFailed: 'Could not hand the task to this Session.',
+      errorAgentBusy: 'The SkyDrive chat is busy with another task. Wait for it, or stop the current response first.',
+      errorFollowupFailed: 'Could not hand the task to the SkyDrive chat.',
       errorSteerFailed: 'Could not deliver the steering message.',
       errorStopFailed: 'Could not stop the task.',
       errorNetwork: 'Could not reach the local SkyDrive service. Check that the plugin is still enabled, then retry.',
@@ -202,7 +202,7 @@ window.__ModuleLoader__.load({
       .sdv-root {
         --sdv-accent: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
         position: fixed; z-index: 68; box-sizing: border-box; width: min(720px, calc(100vw - 32px));
-        max-height: calc(100vh - 24px); overflow: auto;
+        max-height: calc(100vh - 24px); overflow: auto; pointer-events: auto;
         background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary);
         border: 1px solid var(--dsw-alias-border-l2); border-radius: 23px;
         box-shadow: 0 22px 70px rgba(0, 0, 0, .30), 0 3px 12px rgba(0, 0, 0, .14);
@@ -544,7 +544,7 @@ window.__ModuleLoader__.load({
         settingsData: '只保存这些偏好设置；屏幕、录音与对话内容不会写入插件文件。',
         privacyBrief: '屏幕与桌面操作由 DSH 的 Computer Use 提供，并继续受其授权规则管理。',
         tipsTitle: '快速上手',
-        tip1: '说清目标，或点麦克风说话。模型会在当前会话里直接查看屏幕并操作应用。',
+        tip1: '说清目标，或点麦克风说话。模型会在专属会话里直接查看屏幕并操作应用。',
         tip2: '首次访问某个应用时，DSH 会请你本人确认授权；SkyDrive 不会代你批准。',
         tip3: '执行中可继续输入来调整方向；点「停止」结束任务，收起面板不会停止任务。',
         exampleLabel: '试试这些',
@@ -601,7 +601,7 @@ window.__ModuleLoader__.load({
         settingsData: 'Only these preferences are saved. Screen content, recordings, and conversations are never written to the plugin file.',
         privacyBrief: 'Screen access and desktop actions come from DSH Computer Use and stay under its permission rules.',
         tipsTitle: 'Quick start',
-        tip1: 'Describe the goal, or use the microphone. The model inspects the screen and works in apps from this Session.',
+        tip1: 'Describe the goal, or use the microphone. The model inspects the screen and works in apps from the SkyDrive chat.',
         tip2: 'The first time it uses an app, DSH asks you to confirm access. SkyDrive never approves on your behalf.',
         tip3: 'Type again while it works to steer. Stop ends the task; hiding the bar does not.',
         exampleLabel: 'Try these',
@@ -1469,11 +1469,44 @@ window.__ModuleLoader__.load({
             translate(ctx, guide.key || 'needSession'))
         }
 
-        function Dock(props) {
+        // This lives in the shell, not in the chat composer's lifecycle. Chat switches
+        // must never change the destination of pending transcriptions or commands.
+        function AssistantRoot() {
+          const ui = useStore(uiStore)
+          const [sessionId, setSession] = useState('')
+          const [fault, setFault] = useState('')
+          const [attempt, setAttempt] = useState(0)
+          useEffect(() => {
+            dockMountedStore.set(count => count+1)
+            return () => dockMountedStore.set(count => Math.max(0,count-1))
+          }, [])
+          useEffect(() => {
+            if (!ui.open || sessionId) return
+            let cancelled = false
+            setFault('')
+            void (async ()=>{
+              try {
+                const response = await fetch('/skydive-api/channel', {
+                  method: 'POST', credentials:'same-origin',
+                  headers:{'content-type':'application/json'},body:'{}',
+                })
+                const result = await response.json()
+                if (!response.ok || !result.ok || !result.sessionId) throw Error(result.error?.message || '无法连接专属会话')
+                if (!cancelled) { activeSessionId = result.sessionId; setSession(result.sessionId) }
+              } catch(error) { if (!cancelled) setFault(String(error.message || error)) }
+            })()
+            return () => { cancelled = true }
+          }, [ui.open,sessionId,attempt])
+          return h(React.Fragment,null,
+            h(GlobalGuide),
+            sessionId ? h(Dock,{sessionId}) : ui.open && h('div',{className:'sdv-guide',style:{pointerEvents:'auto'},role:'status'},
+              fault ? '未发送 · '+fault : '正在打开 SkyDrive 专属对话…',
+              fault && h('button',{type:'button',className:'sdv-linkbtn',onClick:()=>setAttempt(i=>i+1)},'重试'),
+              h('button',{type:'button',className:'sdv-linkbtn',onClick:hidePanel},'关闭')))
+        }
+
+        function Dock({sessionId}) {
           useLocaleRevision()
-          const sessionId = props.sessionId
-          activeSessionId = sessionId
-          const Portal = props.useDocumentPortal()
           const ui = useStore(uiStore)
           const [host, setHost] = useState(null)
           const [connectionError, setConnectionError] = useState(null)
@@ -1534,19 +1567,14 @@ window.__ModuleLoader__.load({
             }
           }, [sessionId, refresh])
 
-          useEffect(() => {
-            dockMountedStore.set((count) => count + 1)
-            return () => dockMountedStore.set((count) => Math.max(0, count - 1))
-          }, [])
-
           if (!ui.open) return null
-          return h(Portal, null, h(Overlay, {
+          return h(Overlay, {
             key: sessionId,
             sessionId,
             host,
             connectionError,
             refresh,
-          }))
+          })
         }
 
         function Overlay(props) {
@@ -1560,7 +1588,7 @@ window.__ModuleLoader__.load({
               method:'POST', credentials:'same-origin', headers:{'content-type':'application/json'},
               body: JSON.stringify({sessionId})
             }).then(async r => {
-              if (!r.ok) throw Error((await r.json())?.error?.message || '请先在主对话发一条消息。')
+              if (!r.ok) throw Error((await r.json())?.error?.message || '请重新打开 SkyDrive。')
               if (aliveRef.current) await refresh()
             }).catch(e => { if (aliveRef.current) setNotice({kind:'error', text:e.message}) })
           }, [sessionId, host?.sessionLive, refresh])
@@ -1610,7 +1638,7 @@ window.__ModuleLoader__.load({
           const desktopOn = Boolean(host?.desktop?.enabled)
           const desktopPoint = host?.desktop?.point || null
           const desktopTargetName = desktopPoint
-            ? (desktopPoint.name || desktopPoint.app || translate(ctx, 'desktopNoTarget'))
+            ? (desktopPoint.role === 'Area' ? '已指向 DSH 区域' : desktopPoint.name || desktopPoint.app || translate(ctx, 'desktopNoTarget'))
             : (desktopOn ? 'Ctrl+Shift+F8 指向' : speechLabel)
           const desktopTargetTitle = desktopPoint
             ? [desktopPoint.app, desktopPoint.name, desktopPoint.role].filter(Boolean).join(' · ')
@@ -2541,14 +2569,7 @@ window.__ModuleLoader__.load({
           id: 'skydive-guide',
           order: 95,
           label: () => translate(ctx, 'title'),
-        }, GlobalGuide))
-
-        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-          name: 'conversation.composer.dock',
-          id: 'skydive-dock',
-          order: 5,
-          label: () => translate(ctx, 'title'),
-        }, Dock))
+        }, AssistantRoot))
 
         ctx.effect(() => {
           const onGlobalKey = (event) => {
